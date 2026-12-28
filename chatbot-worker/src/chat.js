@@ -12,6 +12,12 @@ const MAX_TOKENS = 512;
 const CLAUDE_TIMEOUT_MS = 25000;
 const SESSION_ID_RE = /^dv-[0-9a-f]{32,}$/;
 
+// Sent only in portfolio mode, in the last instruction block. A word limit works
+// best when it sits close to the visitor's question and comes with examples.
+const PORTFOLIO_LENGTH_RULE = `LENGTH RULE, more important than giving a complete answer: reply in 1 or 2 sentences, 30 words or fewer. Answer only the exact question. No extra numbers, partners or background. Go longer only if the visitor asks for details.
+Example. Question: What is the Software Factory? Answer: It's Dharun's team of AI agents that designs, builds, reviews and tests a project. Nothing ships until he approves it.
+Example. Question: How many markets is Offline Downloads in? Answer: Offline Downloads is live in 70+ markets.`;
+
 const FALLBACK_REPLY =
   "I'm napping right now 😴 — try again in a bit, or reach Dharun through the contact section!";
 const RATE_LIMIT_REPLY =
@@ -100,7 +106,12 @@ export async function handleChat(request, env, ctx, corsHeaders) {
       text: `DHARUN'S RELEVANT ADVICE NOTES:\n${ragContext || "(no matching notes yet)"}`,
     });
   }
-  systemBlocks.push({ type: "text", text: `CURRENT MODE: ${mode.toUpperCase()}` });
+  // The mode goes last; portfolio answers also get the length rule right after it.
+  const modeLine = `CURRENT MODE: ${mode.toUpperCase()}`;
+  systemBlocks.push({
+    type: "text",
+    text: mode === "portfolio" ? `${modeLine}\n${PORTFOLIO_LENGTH_RULE}` : modeLine,
+  });
 
   let reply;
   try {

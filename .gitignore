@@ -5,3 +5,6 @@ node_modules/
 chatbot-worker/.dev.vars
 chatbot-worker/node_modules/
 chatbot-worker/.wrangler/
+
+# Factory working files
+.factory/

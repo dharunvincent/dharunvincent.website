@@ -23,7 +23,8 @@ const PORTFOLIO_PATTERNS = [
 ];
 
 // Named projects, features, and companies from knowledge/*.md that a visitor
-// might ask about without mentioning Dharun by name.
+// might ask about without mentioning Dharun by name. When a project is added to
+// the knowledge files, add its name here too.
 const PORTFOLIO_ENTITIES = [
   "r21",
   "offline download",
@@ -36,6 +37,9 @@ const PORTFOLIO_ENTITIES = [
   "warner bros",
   "robosoft",
   "ai sidekick",
+  "software factory",
+  "recommendation engine",
+  "screwdriver",
 ];
 
 // 1. Quick-reply buttons send mode: "advice" explicitly — trust it.

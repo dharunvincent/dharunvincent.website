@@ -281,39 +281,39 @@
 
   <!-- ── Styles for the newer sections below the header ───── -->
   <style>
-    /* Large visible section titles */
-    .big-title { font-size: clamp(33px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.025em; }
-
-    /* What I build with AI: title row, orange feature block, three small builds */
+    /* What I build with AI: title row, orange feature block, three small builds. Text sizes follow Professional Highlights */
     #ai-builds { display: flex; flex-direction: column; gap: 32px; font-size: 17px; line-height: 1.6; font-variant-numeric: lining-nums; }
     .ai-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
-    .ai-all { color: var(--orange); font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+    /* The section label sits level with the link, so it needs no space under it */
+    .ai-head .label { margin: 0; }
+    .ai-all { color: var(--orange); font-size: 14px; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
     .ai-feature { background: var(--orange); color: #000; border-radius: 24px; padding: clamp(24px, 4vw, 36px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
     .ai-feature-text { flex: 1 1 min(300px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-    .ai-feature h3 { font-size: clamp(27px, 8.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
-    .ai-feature p { max-width: 520px; font-size: 18px; font-weight: 500; }
-    .ai-pill { font-family: var(--mono); font-weight: 500; font-size: 14px; border: 1.5px solid #000; border-radius: 999px; padding: 6px 14px; }
+    .ai-feature h3 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
+    .ai-feature p { max-width: 520px; font-size: 15px; font-weight: 500; }
+    .ai-pill { font-family: var(--font); font-weight: 500; font-size: 12px; border: 1.5px solid #000; border-radius: 999px; padding: 5px 12px; }
     .ai-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0 40px; }
-    .ai-list > div { border-top: 1px solid #3A3A3A; padding: 22px 0; }
-    .ai-list h3 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
-    .ai-list p { color: #C9C9C9; }
+    .ai-list > div { border-top: 1px solid #3A3A3A; padding: 18px 0; }
+    .ai-list h3 { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 4px; }
+    .ai-list p { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.65); }
 
-    /* Experience: orange title and role summary, then one row per group of work */
-    #exp-heading { color: var(--orange); }
-    #experience { display: flex; flex-direction: column; gap: 40px; font-size: 17px; line-height: 1.55; font-variant-numeric: lining-nums; }
+    /* Experience: role summary, then one row per group of work. Text sizes follow Professional Highlights */
+    #experience { display: flex; flex-direction: column; gap: 32px; font-size: 17px; line-height: 1.55; font-variant-numeric: lining-nums; }
     .xp-intro { display: flex; flex-direction: column; gap: 12px; }
-    .xp-role { font-size: 24px; font-weight: 700; line-height: 1.3; }
+    /* Label margin less the 12px gap, so the space matches Professional Highlights */
+    .xp-intro .label { margin-bottom: calc(1.75rem - 12px); }
+    .xp-role { font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; line-height: 1.3; }
     /* Dates sit in a small outlined pill */
-    .xp-dates { align-self: flex-start; padding: 5px 14px; border: 1px solid #4A4A4A; border-radius: 999px; font-family: var(--mono); font-size: 14px; color: #D0D0D0; }
-    .xp-summary { max-width: 660px; color: #A8A8A8; }
-    .xp-group { display: flex; flex-wrap: wrap; gap: 20px 40px; border-top: 1px solid #3A3A3A; padding-top: 28px; }
-    .xp-group h3 { flex: 1 1 220px; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--orange); }
+    .xp-dates { align-self: flex-start; padding: 4px 12px; border: 1px solid #4A4A4A; border-radius: 999px; font-family: var(--font); font-size: 12px; color: #D0D0D0; }
+    .xp-summary { max-width: 660px; font-size: 14px; color: #A8A8A8; }
+    .xp-group { display: flex; flex-wrap: wrap; gap: 16px 40px; border-top: 1px solid #3A3A3A; padding-top: 24px; }
+    .xp-group h3 { flex: 1 1 220px; font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; line-height: 1.25; color: var(--orange); }
     .xp-grid { flex: 999 1 min(520px, 100%); min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px; }
     /* Each piece of work is its own card, with the product name at the bottom */
-    .xp-item { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #2A2A2A; border-radius: 16px; background: #121212; }
-    .xp-item h4 { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: #FFFFFF; }
-    .xp-item p { font-size: 16px; color: #A8A8A8; }
-    .xp-item p.xp-tag { margin-top: auto; padding-top: 4px; font-family: var(--mono); font-size: 13px; color: #FF9A6B; }
+    .xp-item { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid #2A2A2A; border-radius: 16px; background: #121212; }
+    .xp-item h4 { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; color: #FFFFFF; }
+    .xp-item p { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.65); }
+    .xp-item p.xp-tag { margin-top: auto; padding-top: 4px; font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
 
     /* Core skills: icon beside one short line, tags straight below */
     #core-skills .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -324,7 +324,7 @@
     #core-skills #skills-section { margin-top: 1rem; border-radius: 1.5rem; padding: 1.5rem; }
 
     /* Published paper card: full width on small tablets so it is not left alone */
-    .pub-desc { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #C9C9C9; }
+    .pub-card p { margin-top: 6px; font-size: 13px; line-height: 1.5; color: #C9C9C9; }
     .pub-link { margin-top: auto; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
     @media (min-width: 640px) and (max-width: 959px) { .pub-card { grid-column: 1 / -1; } }
 
@@ -336,8 +336,12 @@
     /* Phones: tighter experience cards, and extra room under the footer so the chat button does not cover the copyright line */
     @media (max-width: 767px) {
       .xp-grid { gap: 12px; }
-      .xp-item { padding: 16px; row-gap: 8px; }
+      .xp-item { padding: 14px; }
+      /* Same label spacing match, using the phone label margin */
+      .xp-intro .label { margin-bottom: calc(1.25rem - 12px); }
       .xp-item p.xp-tag { margin-top: 0; padding-top: 0; }
+      /* Slightly smaller card and build titles on phones */
+      .xp-item h4, .ai-list h3 { font-size: 15px; }
 
       /* Draws the footer above the fixed background photo, so the copyright line stays visible */
       footer { position: relative; z-index: 1; padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
@@ -577,7 +581,8 @@
     <!-- ── What I build with AI ──────────────────────────────── -->
     <section id="ai-builds" aria-labelledby="ai-builds-heading">
 <div class="ai-head reveal">
-<h2 id="ai-builds-heading" class="big-title">What I build with AI</h2>
+<p class="label">What I build with AI</p>
+<h2 id="ai-builds-heading" class="sr-only">What I build with AI</h2>
 <a href="vibe-coding/" class="ai-all">See all five</a>
 </div>
 <!-- Software Factory: the highlighted build -->
@@ -755,7 +760,8 @@
     <section id="experience" aria-labelledby="exp-heading">
 <!-- Role summary -->
 <div class="xp-intro reveal">
-<h2 id="exp-heading" class="big-title">Experience</h2>
+<p class="label">Experience</p>
+<h2 id="exp-heading" class="sr-only">Experience</h2>
 <p class="xp-role">Senior Business Analyst, Robosoft Technologies</p>
 <p class="xp-dates">July 2020 to present, Bengaluru</p>
 <p class="xp-summary">Product owner for client products at Warner Bros. Discovery (HBO Max, discovery+ India) and OTTplay.</p>
@@ -906,7 +912,7 @@
           </div>
           <div class="edu-degree">A Conception of Blockchain Platform for Milk and Dairy Products Supply Chain in an Indian Context</div>
           <div class="edu-school">Springer, 2022. First author</div>
-          <p class="pub-desc">Using blockchain to trace milk and dairy products, so adulteration is easier to catch.</p>
+          <p>Using blockchain to trace milk and dairy products, so adulteration is easier to catch.</p>
           <a href="https://link.springer.com/chapter/10.1007/978-981-19-2940-3_14" class="pub-link" target="_blank" rel="noopener noreferrer">Read the paper</a>
         </div>
       </div>

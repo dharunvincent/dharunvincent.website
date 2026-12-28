@@ -327,7 +327,8 @@
 
     /* Phones: extra room under the footer so the chat button does not cover the copyright line */
     @media (max-width: 767px) {
-      footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+      /* Draws the footer above the fixed background photo, so the copyright line stays visible */
+      footer { position: relative; z-index: 1; padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
     }
 
     /* Highlights on phones and tablets: compact rows, number on the left */

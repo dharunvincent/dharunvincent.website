@@ -1,7 +1,7 @@
 # About Dharun Vincent
 
 ## Who he is
-Dharun Vincent is a Senior Business Analyst based in Bengaluru, India, with 6+ years of experience building AI driven and consumer products in digital media, streaming, and payments. He is currently a Senior Business Analyst (Product Management) at Robosoft Technologies, where he has worked in product roles on client engagements for Warner Bros. Discovery and OTTplay.
+Dharun Vincent is a Senior Business Analyst based in Bengaluru, India, with 6+ years of experience building AI driven and consumer products in digital media, streaming, and payments. He is currently a Senior Business Analyst (Product Management) at Robosoft Technologies, in product roles on client engagements. His Warner Bros. Discovery (HBO Max) work runs from 2022 to now. His OTTplay work was from 2020 to 2021 and is over.
 
 He owns products end to end: problem discovery, requirement gathering, delivery, user adoption, and value tracking. He runs stakeholder workshops, gives functional leadership to cross functional teams of engineers, data scientists, and ML engineers, and has turned AI and GenAI concepts, including LLM based and RAG solutions, into shipped product features. He also has hands on experience meeting enterprise data governance, security, and compliance standards, including RBI regulated payments and content security.
 
@@ -12,7 +12,7 @@ He has an MBA from Christ University, Bengaluru, and a B.E. in Civil Engineering
 ## Experience
 
 ### Senior Business Analyst (Product Management), Robosoft Technologies, July 2020 to Present
-Product roles on client engagements for Warner Bros. Discovery and OTTplay.
+Product roles on client engagements. Current: Warner Bros. Discovery (HBO Max), 2022 to now. Past: OTTplay, 2020 to 2021 (this work is over).
 
 ### Product Manager, Offline Downloads, HBO Max (Warner Bros. Discovery), 2022 to Present
 - Owns the Offline Downloads feature end to end: PRDs, epics, user stories, and the feature roadmap.

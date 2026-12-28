@@ -283,10 +283,11 @@
   <style>
     /* What I build with AI: title row, orange feature block, three small builds. Text sizes follow Professional Highlights */
     #ai-builds { display: flex; flex-direction: column; gap: 32px; font-size: 17px; line-height: 1.6; font-variant-numeric: lining-nums; }
-    .ai-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+    /* The link keeps its 44px tap height without making the row taller, and the space below matches Professional Highlights */
+    .ai-head { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: calc(1.75rem - 32px); }
     /* The section label sits level with the link, so it needs no space under it */
     .ai-head .label { margin: 0; }
-    .ai-all { color: var(--orange); font-size: 14px; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+    .ai-all { color: var(--orange); font-size: 14px; font-weight: 700; min-height: 44px; display: flex; align-items: center; margin-block: -12px; flex-shrink: 0; white-space: nowrap; }
     .ai-feature { background: var(--orange); color: #000; border-radius: 24px; padding: clamp(24px, 4vw, 36px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
     .ai-feature-text { flex: 1 1 min(300px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 10px; }
     .ai-feature h3 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
@@ -337,6 +338,8 @@
     @media (max-width: 767px) {
       .xp-grid { gap: 12px; }
       .xp-item { padding: 14px; }
+      /* Phone version of the space under the AI heading */
+      .ai-head { margin-bottom: calc(1.25rem - 32px); }
       /* Same label spacing match, using the phone label margin */
       .xp-intro .label { margin-bottom: calc(1.25rem - 12px); }
       .xp-item p.xp-tag { margin-top: 0; padding-top: 0; }

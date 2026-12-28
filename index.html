@@ -279,8 +279,15 @@
     }
   </style>
 
-  <!-- ── Styles for the newer sections below the header ───── -->
+  <!-- ── Styles for section titles and the sections below the header ───── -->
   <style>
+    /* Section titles: same style in every homepage section, easy to spot while scrolling */
+    .label { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-transform: none; color: #fff; gap: .7rem; }
+    /* Short orange bar in front of each title */
+    .label::before { width: 4px; height: .85em; border-radius: 2px; flex-shrink: 0; }
+    /* About line steps down a little, so it does not compete with the About title */
+    #about h2 { font-size: clamp(20px, 2.1vw, 26px); }
+
     /* What I build with AI: title row, orange feature block, three small builds. Text sizes follow Professional Highlights */
     #ai-builds { display: flex; flex-direction: column; gap: 32px; font-size: 17px; line-height: 1.6; font-variant-numeric: lining-nums; }
     /* The link keeps its 44px tap height without making the row taller, and the space below matches Professional Highlights */
@@ -303,7 +310,8 @@
     .xp-intro { display: flex; flex-direction: column; gap: 12px; }
     /* Label margin less the 12px gap, so the space matches Professional Highlights */
     .xp-intro .label { margin-bottom: calc(1.75rem - 12px); }
-    .xp-role { font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; line-height: 1.3; }
+    /* Job title in orange, so it stands apart from the white section title */
+    .xp-role { font-size: clamp(17px, 2.2vw, 20px); font-weight: 700; line-height: 1.3; color: var(--orange); }
     /* Dates sit in a small outlined pill */
     .xp-dates { align-self: flex-start; padding: 4px 12px; border: 1px solid #4A4A4A; border-radius: 999px; font-family: var(--font); font-size: 12px; color: #D0D0D0; }
     .xp-summary { max-width: 660px; font-size: 14px; color: #A8A8A8; }

@@ -86,7 +86,7 @@
     .ai-factory { background: var(--orange); color: #000; border-radius: 28px; padding: clamp(26px, 4vw, 52px); display: flex; flex-direction: column; gap: 40px; }
     .ai-factory-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px 40px; }
     .ai-factory-text { flex: 1 1 min(300px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-    .ai-factory h2 { font-size: max(clamp(28px, 9vw, 36px), min(5vw, 60px)); line-height: 1; letter-spacing: -.03em; }
+    .ai-factory h2 { font-size: max(clamp(28px, 9vw, 36px), min(5vw, 56px)); line-height: 1; letter-spacing: -.03em; }
     .ai-factory-text p { max-width: 600px; font-size: 19px; line-height: 1.5; font-weight: 500; }
     .ai-pill { font-family: var(--mono); font-weight: 500; font-size: 14px; border: 1.5px solid #000; border-radius: 999px; padding: 6px 14px; }
 
@@ -122,6 +122,8 @@
     /* Phones: a little less space under the fixed menu */
     @media (max-width: 767px) {
       .ai-page { padding-top: 6rem; }
+      /* Phones: extra room under the footer so the chat button does not cover the copyright line */
+      footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
     }
 
     /* Desktop background, matches the homepage */

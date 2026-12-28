@@ -325,6 +325,11 @@
     .pub-link { margin-top: auto; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
     @media (min-width: 640px) and (max-width: 959px) { .pub-card { grid-column: 1 / -1; } }
 
+    /* Phones: extra room under the footer so the chat button does not cover the copyright line */
+    @media (max-width: 767px) {
+      footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+    }
+
     /* Highlights on phones and tablets: compact rows, number on the left */
     @media (max-width: 1024px) {
       #highlights .hl-illustration, #highlights .hl-role { display: none; }

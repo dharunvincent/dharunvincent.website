@@ -89,16 +89,16 @@ export async function handleChat(request, env, ctx, corsHeaders) {
   const mode = routeMessage(cleanMessage, explicitMode);
   ctx.waitUntil(setSessionContext(env, sessionId, { message: cleanMessage, mode }));
 
+  // Dharun's notes go in every mode, not just portfolio. If the router guesses
+  // wrong, the bot still has the real facts and has no reason to make them up.
   const systemBlocks = [
     { type: "text", text: SYSTEM_PROMPT(env.PUBLIC_EMAIL), cache_control: { type: "ephemeral" } },
-  ];
-  if (mode === "portfolio") {
-    systemBlocks.push({
+    {
       type: "text",
       text: `FULL KNOWLEDGE ABOUT DHARUN:\n${getPortfolioKnowledge()}`,
       cache_control: { type: "ephemeral" },
-    });
-  }
+    },
+  ];
   if (mode === "advice") {
     const ragContext = await getAdviceContext(env, cleanMessage);
     systemBlocks.push({

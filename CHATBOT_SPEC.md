@@ -29,6 +29,7 @@ Cloudflare Worker  (folder: chatbot-worker/, deployed with wrangler)
    │      • PORTFOLIO mode → FULL CONTEXT (all knowledge/*.md in cached system prompt)
    │      • ADVICE mode    → RAG: Vectorize search over advice files + APPROVED Notion replies
    │      • GENERAL mode   → no retrieval; short generic answer + email CTA
+   │      (Dharun's notes are sent in all three modes, as a safety net for wrong guesses)
    │      └→ Claude API (claude-haiku-4-5) → reply
    ├── GET  /poll          → pending live human (Slack) replies for this session
    ├── POST /slack/events  → webhook: owner's Slack thread replies (signature-verified)
@@ -48,9 +49,12 @@ Bindings/Services:
 
 ### Routing logic (in the Worker, `src/router.js`)
 1. Widget quick-reply buttons send `mode: "advice"` explicitly — trust it.
-2. Else keyword check (case-insensitive) for advice: `help me`, `advice`, `relationship`, `career`, `life`, `should i`, `virtue`, `struggling`, `confused about my` → ADVICE.
-3. Else keyword/entity check for portfolio: `dharun`, `you(r) (work|skills|projects|experience)`, `this site`, `he/his` referring to owner, `hire`, `resume`, `blog` → PORTFOLIO.
-4. Else → GENERAL. (Default matters: when unsure between portfolio/general, prefer PORTFOLIO — its context is cached and cheap, and a wrong GENERAL routing about Dharun would produce a vague answer.)
+2. Else a clear request for advice (`help me`, `advice`) → ADVICE.
+3. Else anything about Dharun → PORTFOLIO: his name, `he` / `his` / `him`, `your work`, or a named project, company or background term listed in `src/router.js`.
+4. Else a life topic, matched as whole words (`relationship`, `career`, `life`, `virtue`, `struggling`, `confused about my`) → ADVICE. This comes after step 3 on purpose, so "Tell me about Dharun's career" is answered from his notes.
+5. Else → GENERAL.
+
+Dharun's notes (`about.md + projects.md + faq.md`) are sent in EVERY mode, and the prompt tells the bot to follow PORTFOLIO whenever the question is really about him. So a wrong guess here does not lead to made up facts. Run `npm test` in `chatbot-worker/` after changing the router.
 
 ---
 
@@ -236,9 +240,9 @@ globs = ["**/*.md"]
 3. If session's `humanActiveUntil` > now → skip Claude; forward visitor message to the Slack thread; return `{ reply: null, humanActive: true }`.
 4. **Route** (see §2): PORTFOLIO | ADVICE | GENERAL.
 5. Build context per mode:
-   - PORTFOLIO → full bundled `about.md + projects.md + faq.md` (cached system block).
-   - ADVICE → embed query via Workers AI; Vectorize `topK: 5, returnMetadata: "all"`; keep `score > 0.55`; if quick-reply topic (`career|relationship|virtue`), ALSO always include chunks with `metadata.source` starting `life-advice/<topic>`.
-   - GENERAL → no retrieval context.
+   - ALL MODES → full bundled `about.md + projects.md + faq.md` (cached system block).
+   - ADVICE → embed query via Workers AI; Vectorize `topK: 5, returnMetadata: "all"`; keep `score > 0.55`; if quick-reply topic (`career|relationship|virtue`), ALSO always include chunks with `metadata.source` starting `life-advice/<topic>`. Paragraphs still marked `PLACEHOLDER` are dropped, so unfinished templates never reach the bot.
+   - GENERAL → no advice retrieval.
 6. Call Claude (below); 25s timeout; respond to visitor.
 7. `ctx.waitUntil()`: Slack logging (Phase 2+): first turn → `chat.postMessage` parent ("🆕 New chat — session dv-…"), store `sess:<id> → { threadTs, createdAt, humanActiveUntil }` and reverse `thread:<ts> → sessionId` (both TTL 30d); then post user msg + bot reply as thread replies.
 
@@ -246,9 +250,8 @@ globs = ["**/*.md"]
 ```js
 const systemBlocks = [
   { type: "text", text: SYSTEM_PROMPT(env.PUBLIC_EMAIL), cache_control: { type: "ephemeral" } },
+  { type: "text", text: `FULL KNOWLEDGE ABOUT DHARUN:\n${portfolioKnowledge}`, cache_control: { type: "ephemeral" } },
 ];
-if (mode === "portfolio") systemBlocks.push(
-  { type: "text", text: `FULL KNOWLEDGE ABOUT DHARUN:\n${portfolioKnowledge}`, cache_control: { type: "ephemeral" } });
 if (mode === "advice") systemBlocks.push(
   { type: "text", text: `DHARUN'S RELEVANT ADVICE NOTES:\n${ragContext}` });
 systemBlocks.push({ type: "text", text: `CURRENT MODE: ${mode.toUpperCase()}` });
@@ -281,6 +284,11 @@ PERSONALITY
   nationality, or community — even jokingly. Deflect provocation with gentle
   humor and steer back to Dharun's work.
 
+CHOOSING THE MODE
+- CURRENT MODE is a guess made from keywords. If the visitor is really asking
+  about Dharun (his work, background, career, projects or this site), follow
+  MODE: PORTFOLIO whatever CURRENT MODE says.
+
 MODE: PORTFOLIO — questions about Dharun
 - Answer ONLY from the "FULL KNOWLEDGE ABOUT DHARUN" block. If it doesn't cover
   the question, say you don't know that one yet — charmingly — and suggest the
@@ -290,6 +298,8 @@ MODE: ADVICE — life advice (career / relationship / virtue)
 - Answer from "DHARUN'S RELEVANT ADVICE NOTES", presented as Dharun's personal
   perspective from his own life — not professional counsel. For medical, legal,
   or mental-health matters, kindly suggest a qualified professional.
+- If the notes say "(no matching notes yet)", say you don't have Dharun's take
+  on that yet and point to {PUBLIC_EMAIL}. NEVER invent his advice or stories.
 - If the visitor just said "help me", offer the three paths: Career,
   Relationship, Virtue.
 

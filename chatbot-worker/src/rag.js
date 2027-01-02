@@ -2,6 +2,19 @@ const SCORE_THRESHOLD = 0.55;
 const TOP_K = 5;
 const TOPICS = ["career", "relationship", "virtue"];
 
+// The life-advice files ship as templates until Dharun writes them. This keeps
+// only real advice: it drops any paragraph still marked PLACEHOLDER, and any
+// paragraph that is just headings, since a title alone is not advice.
+// Returns "" when nothing real is left.
+export function removePlaceholders(text) {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph && !paragraph.includes("PLACEHOLDER"))
+    .filter((paragraph) => !paragraph.split("\n").every((line) => line.startsWith("#")))
+    .join("\n\n");
+}
+
 function detectTopic(message) {
   const lower = message.toLowerCase();
   return TOPICS.find((topic) => lower.includes(topic)) || null;
@@ -48,13 +61,11 @@ export async function getAdviceContext(env, message) {
     }
   }
 
-  // Cost guardrail: never send more than 5 chunks to Claude.
-  matches.length = Math.min(matches.length, TOP_K);
-
-  if (matches.length === 0) return "";
-
   return matches
-    .map((m) => m.metadata?.text)
+    .map((m) => removePlaceholders(m.metadata?.text || ""))
     .filter(Boolean)
+    // Cost guardrail: never send more than 5 chunks to Claude. Applied after
+    // the filter so templates can't push out real advice.
+    .slice(0, TOP_K)
     .join("\n\n---\n\n");
 }

@@ -15,6 +15,7 @@ const SESSION_ID_RE = /^dv-[0-9a-f]{32,}$/;
 // Sent only in portfolio mode, in the last instruction block. A word limit works
 // best when it sits close to the visitor's question and comes with examples.
 const PORTFOLIO_LENGTH_RULE = `LENGTH RULE, more important than giving a complete answer: reply in 1 or 2 sentences, 30 words or fewer. Answer only the exact question. No extra numbers, partners or background. Go longer only if the visitor asks for details.
+EXCEPTION for six story questions (why he moved from civil engineering to product, his streaming or OTT experience, what he has shipped, whether he can code, how he uses AI, whether he is open to new roles): answer in up to 90 words, using the points from the knowledge.
 Example. Question: What is the Software Factory? Answer: It's Dharun's team of AI agents that designs, builds, reviews and tests a project. Nothing ships until he approves it.
 Example. Question: How many markets is Offline Downloads in? Answer: Offline Downloads is live in 70+ markets.`;
 
@@ -89,16 +90,16 @@ export async function handleChat(request, env, ctx, corsHeaders) {
   const mode = routeMessage(cleanMessage, explicitMode);
   ctx.waitUntil(setSessionContext(env, sessionId, { message: cleanMessage, mode }));
 
+  // Dharun's notes go in every mode, not just portfolio. If the router guesses
+  // wrong, the bot still has the real facts and has no reason to make them up.
   const systemBlocks = [
     { type: "text", text: SYSTEM_PROMPT(env.PUBLIC_EMAIL), cache_control: { type: "ephemeral" } },
-  ];
-  if (mode === "portfolio") {
-    systemBlocks.push({
+    {
       type: "text",
       text: `FULL KNOWLEDGE ABOUT DHARUN:\n${getPortfolioKnowledge()}`,
       cache_control: { type: "ephemeral" },
-    });
-  }
+    },
+  ];
   if (mode === "advice") {
     const ragContext = await getAdviceContext(env, cleanMessage);
     systemBlocks.push({
